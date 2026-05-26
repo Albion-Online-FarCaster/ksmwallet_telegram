@@ -1,0 +1,19 @@
+Chce utworzyć minnera na telegramie w moim bocie coś takiego jak " Hot Wallet -  @herewalletbot "
+
+#Wydobywanie tokenów $KSM
+#Zakładka Missions Misje
+#Zakładka Swap/Bridge
+#Zakładka Apps w niej takie jak np: (DEX, Stake & Lend, Social, NFT, Utilities)
+#Zakładka More (Po kliknięciu rozwija się okno z (Approvals, Firedrops, Gas Refuel, Solana Storage, Manage PRIVE keys)
+
+https://hot-labs.org
+
+https://youtu.be/xH-zpDQcXU0?si=x8a2F409bl2ZV8Yh
+
+https://www.youtube.com/watch?v=8k9NDzNch4s
+
+https://www.youtube.com/watch?v=H7KLexx-5gc
+
+https://play.google.com/store/apps/details?id=app.herewallet.hot
+
+Chce abyś stworzył gotowy PROMT do zaimpletowania i stworzył gotową aplikacje na telegramie 

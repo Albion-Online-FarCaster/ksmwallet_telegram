@@ -1,0 +1,53 @@
+import logging
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+# Konfiguracja logowania, aby widzieć ewentualne błędy w konsoli
+logging.basicConfig(
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.INFO
+)
+
+# UWAGA: Twój token bota. Ze względów bezpieczeństwa w prawdziwych projektach
+# trzymaj go w pliku .env, a nie bezpośrednio w kodzie!
+BOT_TOKEN = "8768251432:AAHOAIzMestUhHHApX1gY-aGgmjhpILLVm0"
+
+# Funkcja reagująca na komendę /start
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    # TUTAJ musisz wkleić link do swojej aplikacji z punktu 1 (Krok 1 w instrukcji poniżej)
+    # Przykład: "https://ksm-wallet-twoja-nazwa.vercel.app"
+    WEB_APP_URL = "https://twoja-domena-gdzie-wrzucisz-kod-react.com" 
+
+    # Tworzenie klawiatury z przyciskiem otwierającym Web App
+    keyboard = [
+        [InlineKeyboardButton(
+            text="🔥 Otwórz KSM Wallet", 
+            web_app=WebAppInfo(url=WEB_APP_URL)
+        )]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+
+    # Wiadomość powitalna
+    welcome_text = (
+        "Witaj w **KSM Wallet**! 🚀\n\n"
+        "Kliknij przycisk poniżej, aby otworzyć swój portfel, "
+        "rozpocząć wydobywanie tokenów $KSM i wykonywać misje."
+    )
+
+    await update.message.reply_text(
+        text=welcome_text, 
+        reply_markup=reply_markup,
+        parse_mode='Markdown'
+    )
+
+if __name__ == '__main__':
+    print("Uruchamianie bota KSM Wallet...")
+    # Budowanie aplikacji bota
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
+    
+    # Rejestrowanie komendy /start
+    app.add_handler(CommandHandler("start", start))
+    
+    # Rozpoczęcie nasłuchiwania na wiadomości
+    print("Bot działa! Przejdź do Telegrama i wpisz /start")
+    app.run_polling()
